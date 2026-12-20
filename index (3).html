@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>urban bites. | Fresh Flavours. Unforgettable Moments.</title>
+<style>
+:root {
+  --navy: #172C35;
+  --beige: #F2EDE4;
+  --accent: #C89B63;
+  --white: #FFFFFF;
+  --charcoal: #252525;
+  --muted: #5E5A53;
+  --line: #E4DDD0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 700; }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.07; }
+h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; }
+h3 { font-size: 24px; font-weight: 600; line-height: 1.3; }
+h4 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: 600 14px/1 Inter, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.btn:hover { opacity: 0.86; }
+.btn-accent { background: var(--accent); color: var(--white); }
+.btn-outline { border-color: var(--white); color: var(--white); background: transparent; }
+
+/* ---------- Navigation ---------- */
+.nav { background: var(--navy); color: var(--white); padding: 24px 48px; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 500; }
+.nav-links a { opacity: 0.9; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; color: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--navy);
+  background-image: url("https://framerusercontent.com/images/UeJNI9b1zfljwYfPb4em1TC3yU.png");
+  background-size: cover;
+  background-position: center;
+}
+.hero-overlay {
+  background: rgba(10, 24, 29, 0.65);
+  padding: 100px 48px 48px;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+}
+.hero-content { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.hero-content .eyebrow { color: var(--accent); }
+.hero-content h1 { color: var(--white); max-width: 620px; }
+.hero-content p { color: rgba(255, 255, 255, 0.85); max-width: 560px; font-size: 16px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Shared section ---------- */
+.section { padding: 96px 48px; }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+.section-head p { color: var(--muted); max-width: 640px; }
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-img {
+  width: 100%;
+  height: 650px;
+  border-radius: 12px;
+  background-color: #3B2A1E;
+  background-image: url("https://framerusercontent.com/images/QAlkONJNbEnoNtjI3VCW9ueVhZk.png");
+  background-size: cover;
+  background-position: center;
+}
+.about-text { display: flex; flex-direction: column; gap: 20px; }
+.about-text p { color: var(--muted); }
+.cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.mini-card {
+  background: var(--beige);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mini-card h4 { color: var(--charcoal); font-size: 13px; }
+.mini-card p { color: var(--charcoal); font-size: 14px; line-height: 1.5; }
+
+/* ---------- Menu ---------- */
+.menu { background: var(--beige); }
+.menu-group { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+.menu-group h3 { color: var(--charcoal); }
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.menu-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.4s ease;
+}
+.menu-card:hover { opacity: 0.86; }
+.menu-img {
+  height: 200px;
+  background: linear-gradient(135deg, #6B4A2E, #2A1D14);
+  background-size: cover;
+  background-position: center;
+}
+.menu-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.menu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.price { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.menu-body p { color: var(--muted); font-size: 14px; }
+.closing {
+  text-align: center;
+  margin-top: 56px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+
+/* ---------- Contact ---------- */
+.contact { background: var(--navy); color: var(--beige); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-info h2 { color: var(--white); }
+.contact-info > p { color: rgba(242, 237, 228, 0.85); max-width: 480px; }
+.info-block { display: flex; flex-direction: column; gap: 6px; }
+.info-block .eyebrow { color: var(--accent); }
+.info-block p { color: var(--beige); }
+.info-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+.socials { display: flex; gap: 12px; margin-top: 8px; }
+.social {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+.social:hover { opacity: 0.8; }
+
+.form-card {
+  background: var(--white);
+  color: var(--charcoal);
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form-card h3 { color: var(--charcoal); }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 13px; font-weight: 500; color: var(--charcoal); }
+.field input {
+  height: 48px;
+  padding: 12px;
+  border: 1px solid #E2DCD0;
+  border-radius: 8px;
+  background: var(--beige);
+  font: 400 14px/1.2 Inter, system-ui, sans-serif;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input::placeholder { color: #9A948A; }
+.field input:focus { border-color: var(--accent); }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-status { font-size: 14px; min-height: 20px; text-align: center; }
+.form-status.success { color: #2E7D4F; }
+.form-status.error { color: #B3261E; }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--navy);
+  color: var(--beige);
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.footer .logo { color: var(--white); font-size: 18px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .nav { padding: 24px 32px; }
+  .section { padding: 80px 32px; }
+  .hero-overlay { padding: 96px 32px 48px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { gap: 48px; }
+  .about-grid { gap: 48px; }
+  .about-img { height: 520px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 809px) {
+  .nav { padding: 20px; }
+  .nav-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .nav-links { gap: 18px; font-size: 13px; }
+  .hero-overlay { padding: 72px 20px 40px; min-height: auto; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-meta { gap: 14px; flex-direction: column; }
+  .section { padding: 64px 20px; }
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-img { height: 380px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .closing { font-size: 20px; }
+  .info-blocks { grid-template-columns: 1fr; }
+  .form-card { padding: 24px; }
+  .footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">urban bites.</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO / WELCOME ============ -->
+<section id="home" class="hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <span class="eyebrow">Freshly made. Warmly shared.</span>
+      <h1>Fresh Flavours.<br>Unforgettable Moments.</h1>
+      <p>Welcome to Urban Bites, where delicious food meets great experiences. Enjoy freshly prepared meals, quality ingredients, and flavours that make every visit special.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-accent">Explore Our Menu</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+      <div class="hero-meta">
+        <span>Chennai, Tamil Nadu</span>
+        <span>Open daily: 10 AM – 10 PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="about-grid">
+    <div class="about-img" role="img" aria-label="Urban Bites dining room"></div>
+    <div class="about-text">
+      <span class="eyebrow">01 / About Urban Bites</span>
+      <h2>Good Food, Great Memories.</h2>
+      <p>At Urban Bites, we believe that great food brings people together.</p>
+      <p>We started with a simple passion: serving delicious, fresh, and high-quality food that everyone can enjoy.</p>
+      <p>Our team focuses on quality ingredients, excellent service, and creating a welcoming atmosphere for every customer.</p>
+      <p>Whether you’re enjoying a meal with family, meeting friends, or grabbing a quick bite, we’ll make every moment delicious.</p>
+      <div class="cards-2">
+        <div class="mini-card">
+          <h4>Our mission</h4>
+          <p>To serve fresh, delicious food with quality and care.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Our vision</h4>
+          <p>To become everyone’s favourite place for memorable dining experiences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" class="section menu">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 / Our Special Menu</span>
+      <h2>Delicious Choices, Made Fresh.</h2>
+      <p>Explore our delicious selection of freshly prepared dishes. There’s something for everyone.</p>
+    </div>
+
+    <div class="menu-group">
+      <h3>Starters</h3>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/Cl3QqcGKqdRzdIpxptamowpWODk.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Crispy French Fries</h4><span class="price">₹99</span></div><p>Crisp, golden and perfectly salted. A timeless favourite.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('images/menu/spring-rolls.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Veg Spring Rolls</h4><span class="price">₹129</span></div><p>Crisp rolls filled with seasoned vegetables, served with dip.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/RqgAjuB5fdQdPS9SMFl4q1ovI14.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Paneer Tikka</h4><span class="price">₹179</span></div><p>Smoky grilled paneer, marinated with aromatic spices.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3>Main Course</h3>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/uucNYkT4Flmrs4q787gYcePn8.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Veg Fried Rice</h4><span class="price">₹149</span></div><p>Wok-tossed rice with fresh vegetables and savoury seasoning.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/BP0wUqG5TMsb1taiQvW2tCJydI.png')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Chicken Biryani</h4><span class="price">₹199</span></div><p>Fragrant basmati rice cooked with tender chicken and warming spices.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/Uhsp6qPaRqFnrchjoj6ew8nkuOM.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Paneer Butter Masala</h4><span class="price">₹189</span></div><p>Soft paneer in a rich, creamy tomato and butter gravy.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3>Burgers &amp; Sandwiches</h3>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/fmHzN8v3YzrMtxVK08vC9KPozs.png')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Classic Veg Burger</h4><span class="price">₹119</span></div><p>A crisp vegetable patty with fresh greens and our house sauce.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/mZ85F1oII6fG4b7KW4ThGkPa2W8.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Cheese Burger</h4><span class="price">₹129</span></div><p>A juicy patty, melted cheese and all the classic fixings.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/W4WLDiW7vtI3s1tKpzL5vUIYWc0.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Grilled Sandwich</h4><span class="price">₹129</span></div><p>Golden toasted bread with a delicious, freshly prepared filling.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3>Beverages</h3>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/5KhJb3BLVQSyXgI6zacdTXsGMQI.png')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Fresh Lime Juice</h4><span class="price">₹59</span></div><p>Freshly squeezed lime, chilled and refreshingly zesty.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/EGnbjDlyZTnxsOBuTA6sGYU9Jc8.jpg')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Cold Coffee</h4><span class="price">₹99</span></div><p>Rich coffee blended with chilled milk for a smooth finish.</p></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-img" style="background-image:url('https://framerusercontent.com/images/mizjQIy5RlT947KeQExKIrTdo.png')"></div>
+          <div class="menu-body"><div class="menu-row"><h4>Chocolate Milkshake</h4><span class="price">₹119</span></div><p>Creamy chocolate indulgence, blended thick and served cold.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <p class="closing">Come hungry, leave happy!</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">03 / Get in Touch</span>
+      <h2>We’d Love to Hear From You!</h2>
+      <p>Have a question, want to make an enquiry, or need more information? Feel free to contact us. Our team is always happy to help.</p>
+
+      <div class="info-blocks">
+        <div class="info-block">
+          <span class="eyebrow">Visit Us</span>
+          <p>123 Main Road, Chennai, Tamil Nadu – 600119</p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Call Us</span>
+          <p>+91 98765 43210</p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Email Us</span>
+          <p>contact@urbanbites.com</p>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Opening Hours</span>
+          <p>Monday – Sunday, 10:00 AM – 10:00 PM</p>
+        </div>
+      </div>
+
+      <div class="socials">
+        <a class="social" href="#" aria-label="Instagram">IG</a>
+        <a class="social" href="#" aria-label="Facebook">f</a>
+        <a class="social" href="#" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Let’s start a conversation.</h3>
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91" required>
+        </div>
+        <button id="send-btn" class="btn btn-accent form-submit" type="submit">Send Message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <span class="logo">urban bites.</span>
+  <span>© 2026 Urban Bites. All Rights Reserved.</span>
+</footer>
+
+<script>
+(function () {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzX71zpWdPIivQVDi8h39x8x6V7nT2vm6TYiiPwhTmRHCJktTmkJsRUbMJrbpDQakZy/exec";
+
+  var form = document.getElementById("contact-form");
+  var btn = document.getElementById("send-btn");
+  var status = document.getElementById("form-status");
+
+  function setSending(sending) {
+    btn.disabled = sending;
+    btn.textContent = sending ? "Sending..." : "Send Message";
+  }
+
+  function showSuccess() {
+    status.textContent = "Thank you! We’ll be in touch soon.";
+    status.className = "form-status success";
+    form.reset();
+    setSending(false);
+  }
+
+  function showError() {
+    status.textContent = "Something went wrong. Please try again.";
+    status.className = "form-status error";
+    setSending(false);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      status.textContent = "Please fill in your name, email and phone.";
+      status.className = "form-status error";
+      return;
+    }
+
+    setSending(true);
+    status.textContent = "";
+    status.className = "form-status";
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); });
+  });
+})();
+</script>
+
+</body>
+</html>
